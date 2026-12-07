@@ -2716,3 +2716,39 @@
 - writer: changed false / addressed [] / declined [] / chars 4459 → 4459 / stop_reason なし
 - Result: pass
 - Harness change 候補: なし
+
+## Run 1 (2026-12-08 06:06 JST) 20261208-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: 782ff88a9440
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01, fact:F-04, fact:F-05, fact:F-07]
+- fact: Critical 0 / Must fix 5 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 5 / Nice 1
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed true / addressed [fact:F-02, fact:F-03, fact:F-06, fact:F-08, fact:F-09, style:S-01, style:S-02, style:S-03, style:S-04, style:S-05] / declined [] / chars 4053 → 4032 / stop_reason なし
+- Result: continue
+- Harness change 候補: fact reviewer が同一論文の全文でなく要旨のみ確認し、本文由来の事実を未確認と判定
+
+## Run 2 (2026-12-08 06:07 JST) 20261208-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: 92bc3e5219fb
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [style:S-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 0
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed false / addressed [] / declined [] / chars 4032 → 4030 / stop_reason なし
+- Result: continue
+- Harness change 候補: なし
+
+## Run 3 (2026-12-08 06:08 JST) 20261208-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: 92bc3e5219fb
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 0
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed false / addressed [] / declined [] / chars 4030 → 4030 / stop_reason なし
+- Result: pass
+- Harness change 候補: なし
