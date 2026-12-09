@@ -2774,3 +2774,25 @@
 - writer: changed true / addressed [style:S-01] / declined [] / chars 4303 → 4257
 - Result: pass
 - Harness change 候補: なし
+
+## Run 1 (2026-12-10 06:05 JST) 20261210-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: b8f2c45b35b0
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 2 / Nice 0
+- writer: changed true / addressed [style:S-01, style:S-02] / declined [] / chars 4235 → 4328
+- Result: continue
+- Harness change 候補: なし
+
+## Run 2 (2026-12-10 06:06 JST) 20261210-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: b8f2c45b35b0
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 0
+- writer: changed true / addressed [style:S-01, style:S-02] / declined [] / chars 4235 → 4328
+- Result: pass
+- Harness change 候補: なし
