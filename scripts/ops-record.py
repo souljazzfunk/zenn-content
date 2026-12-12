@@ -191,7 +191,12 @@ def main():
         a = art.read_text(encoding="utf-8")
         m = re.match(r"^---\n(.*?)\n---\n", a, flags=re.S)
         if m and re.search(r"^published:\s*false\s*$", m.group(1), flags=re.M):
-            slot = zp.next_slot(zp.last_published_at(user) if user else None, zp.now())
+            try:
+                slot = zp.next_slot(zp.last_published_at(user) if user else None, zp.now())
+            except zp.Unknown as e:
+                # 直近の公開時刻が取れないまま公開すると上限で弾かれる（台帳 F233）。--release が後で確かめ直す
+                slot = zp.now() + datetime.timedelta(minutes=zp.RETRY_MIN)
+                out["last_publish_unknown"] = str(e)
             day = zp.slug_day(args.slug)
             if slot and day and slot.date() > day:
                 out["error"] = (f"直近の公開から 24 時間たつのが {slot:%Y-%m-%d %H:%M} で、{args.slug} の日付を越えるので"
@@ -213,6 +218,7 @@ def main():
             else:
                 out["committed"] = git(["rev-parse", "--short", "HEAD"]).stdout.strip()
                 if not args.no_push:
+                    pushed_at = zp.now() if zp else None
                     r = git(["push"], check=False)
                     out["pushed"] = r.returncode == 0
                     if r.returncode != 0:
@@ -220,6 +226,10 @@ def main():
                     elif args.publish and out["published_set"] and zp.front(
                             (REPO / "articles" / f"{args.slug}.md").read_text(encoding="utf-8"))[0]:
                         out["live"], out["live_check"] = verify_live(args.slug)
+                        if out["live"] is False and user:
+                            out["live_reason"] = zp.why_not_live(user, pushed_at)
+                            if out["live_reason"] == "human_confirm":
+                                out["confirm_url"] = zp.DEPLOYS
         except subprocess.CalledProcessError as e:
             out["error"] = (e.stdout + e.stderr).strip()[-400:]
     print(json.dumps(out, ensure_ascii=False))
