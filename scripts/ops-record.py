@@ -19,7 +19,7 @@
     未来の `published_at` を付けて先に push しても、Zenn は push の時点で上限を判定して弾く（台帳 F191）。
     その時刻が記事の日付を越えるなら公開しない（`published_set: false`、error）
 - --commit があれば articles/<slug>.md と ops/ を add して commit し、--no-push が無ければ push する
-- --publish で push まで成功したら、~/.openclaw/workspace/scripts/zenn-published.py <slug> --wait 180 で記事ページを未ログインで取得し、
+- --publish で push まで成功したら、~/.openclaw/workspace/scripts/zenn-published.py <slug> --wait 180 で Zenn の一覧 API を読み、
   結果を `live` に入れる（true: 読める / false: 読めない / null: 判定不能）。公開の成否はこの値で判断する
 - 最後の行に JSON 1 行: {"run_log": true, "agent_state": true, "published_set": bool, "deferred_until": "YYYY-MM-DD HH:MM"|null,
   "expired": [slug], "committed": "<sha>|null", "pushed": bool, "live": bool|null, "error": "..."}
@@ -92,7 +92,7 @@ def zenn_user(zp):
 
 
 def verify_live(slug):
-    """記事ページを未ログインで取得して公開を確かめる。push 成功や frontmatter は公開の証拠にしない。"""
+    """Zenn の一覧 API で公開を確かめる。push 成功や frontmatter は公開の証拠にしない。"""
     script = Path.home() / ".openclaw/workspace/scripts/zenn-published.py"
     r = subprocess.run(["python3", str(script), slug, "--wait", "180"], capture_output=True, text=True)
     try:
@@ -123,6 +123,7 @@ def main():
     args = ap.parse_args()
 
     out = {"run_log": False, "agent_state": False, "published_set": False, "deferred_until": None, "expired": [],
+           "previous": None,
            "committed": None, "pushed": False, "live": None}
     if args.publish and args.result != "pass":
         out["error"] = "--publish は --result pass のときだけ使える"
@@ -185,18 +186,25 @@ def main():
 
     if args.publish:
         user = zenn_user(zp)
-        if user:
-            out["expired"] = zp.expire_stale(REPO / "articles", user, zp.today(), exclude={args.slug})
+        try:
+            snap = zp.snapshot(user) if user else None
+        except zp.Unknown as e:
+            snap, out["zenn_unknown"] = None, str(e)
+        if snap is None:
+            out.setdefault("zenn_unknown", "zenn user unknown")
+        else:
+            out["expired"] = zp.expire_stale(REPO / "articles", snap, zp.today(), exclude={args.slug})
+            # 延期した公開や期限切れの結果は夜には誰にも届かない（台帳 F186 で夜の通知は止めた）。朝の報告に載せる
+            past = sorted(p.stem for p in (REPO / "articles").glob("*.md") if zp.is_past_day(p.stem, zp.today()))
+            if past:
+                out["previous"] = {"slug": past[-1], "live": past[-1] in snap}
         art = REPO / "articles" / f"{args.slug}.md"
         a = art.read_text(encoding="utf-8")
         m = re.match(r"^---\n(.*?)\n---\n", a, flags=re.S)
         if m and re.search(r"^published:\s*false\s*$", m.group(1), flags=re.M):
-            try:
-                slot = zp.next_slot(zp.last_published_at(user) if user else None, zp.now())
-            except zp.Unknown as e:
-                # 直近の公開時刻が取れないまま公開すると上限で弾かれる（台帳 F233）。--release が後で確かめ直す
-                slot = zp.now() + datetime.timedelta(minutes=zp.RETRY_MIN)
-                out["last_publish_unknown"] = str(e)
+            # 公開状態が取れないまま公開すると上限で弾かれる（台帳 F233）。--release が後で確かめ直す
+            slot = (zp.now() + datetime.timedelta(minutes=zp.RETRY_MIN) if snap is None
+                    else zp.next_slot(zp.last_published_at(snap, zp.now()), zp.now()))
             day = zp.slug_day(args.slug)
             if slot and day and slot.date() > day:
                 out["error"] = (f"直近の公開から 24 時間たつのが {slot:%Y-%m-%d %H:%M} で、{args.slug} の日付を越えるので"
@@ -226,9 +234,12 @@ def main():
                     elif args.publish and out["published_set"] and zp.front(
                             (REPO / "articles" / f"{args.slug}.md").read_text(encoding="utf-8"))[0]:
                         out["live"], out["live_check"] = verify_live(args.slug)
-                        if out["live"] is False and user:
-                            out["live_reason"] = zp.why_not_live(user, pushed_at)
-                            if out["live_reason"] == "human_confirm":
+                        if out["live"] is False:
+                            try:
+                                out["live_reason"] = zp.why_not_live(zp.snapshot(user), pushed_at)
+                            except zp.Unknown:
+                                out["live_reason"] = "unknown"
+                            if out["live_reason"] == "held_by_zenn":
                                 out["confirm_url"] = zp.DEPLOYS
         except subprocess.CalledProcessError as e:
             out["error"] = (e.stdout + e.stderr).strip()[-400:]
