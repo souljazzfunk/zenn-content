@@ -2933,3 +2933,36 @@
 - writer: changed true / addressed [style:S-02] / declined [] / chars 4369 → 4367
 - Result: pass
 - Harness change 候補: なし
+
+## Run 1 (2026-12-17 06:08 JST) 20261217-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: f5abb8ac18e0
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01, fact:F-02]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 4 / Nice 1
+- writer: changed true / addressed [style:S-01, style:S-02, style:S-03, style:S-04] / declined [] / chars 4017 → 4005
+- Result: continue
+- Harness change 候補: なし
+
+## Run 2 (2026-12-17 06:09 JST) 20261217-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: 9badde9ad5f8
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [style:S-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 1
+- writer: changed false / addressed [] / declined [] / chars 4005 → 4008
+- Result: continue
+- Harness change 候補: なし
+
+## Run 3 (2026-12-17 06:10 JST) 20261217-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: 9badde9ad5f8
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 1
+- writer: changed false / addressed [] / declined [] / chars 4008 → 4008
+- Result: pass
+- Harness change 候補: なし
