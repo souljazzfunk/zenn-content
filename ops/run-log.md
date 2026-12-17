@@ -2966,3 +2966,63 @@
 - writer: changed false / addressed [] / declined [] / chars 4008 → 4008
 - Result: pass
 - Harness change 候補: なし
+
+## Run 1 (2026-12-18 06:07 JST) 20261218-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 4831be8c2115
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 1 / applied [fact:F-01, fact:F-02]
+- fact: Critical 0 / Must fix 1 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 3 / Nice 2
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed true / addressed [fact:F-03, style:S-01, style:S-02, style:S-03, style:S-04, style:S-05] / declined [] / chars 4074 → 4050 / stop_reason なし
+- Result: continue
+- Harness change 候補: なし
+
+## Run 2 (2026-12-18 06:09 JST) 20261218-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: c7422ddeeb06
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 2 / Nice 0
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed true / addressed [style:S-01, style:S-02] / declined [] / chars 4050 → 4117 / stop_reason なし
+- Result: continue
+- Harness change 候補: なし
+
+## Run 3 (2026-12-18 06:10 JST) 20261218-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 4986b08b23b9
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 0
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed false / addressed [] / declined [] / chars 4117 → 4073 / stop_reason 確認レビューへ
+- Result: continue
+- Harness change 候補: なし
+
+## Run 4 (2026-12-18 06:12 JST) 20261218-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 41bccd6592f0
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [style:S-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 0
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed pending / addressed [] / declined [] / chars 4073 → 4123 / stop_reason 出典不整合を避けるため掲載項目差し替え
+- Result: continue
+- Harness change 候補: なし
+
+## Run 5 (2026-12-18 06:14 JST) 20261218-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: e37635e31b5f
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 0
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed true / addressed [style:S-01, source:Simon本文が検証不能] / declined [] / chars 4123 → 4188 / stop_reason なし
+- Result: pass
+- Harness change 候補: なし
