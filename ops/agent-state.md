@@ -2,11 +2,11 @@
 
 ## Last run
 
-- 2026-12-18 06:14 JST / 20261218-tech-watch / Run 5 / pass
+- 2026-12-19 06:06 JST / 20261219-learning-watch / Run 1 / stop
 - check: PASS
 - fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
-- style: Critical 0 / Must fix 0 / Nice 0
-- writer: changed true / addressed [style:S-01, source:Simon本文が検証不能] / declined [] / chars 4123 → 4188 / stop_reason なし
+- style: Critical 0 / Must fix 3 / Nice 1
+- writer: changed false / addressed [] / declined [style:S-01] / chars 4331 → 4331 / stop_reason conflicting-findings
 
 ## Completed
 
@@ -18,8 +18,13 @@
 
 ## Needs human decision
 
-- 解決済み（2026-10-09 5%超の加筆を許可）
+- 20261219-learning-watch / run 1 / article_sha: 4e6e064ce259 / 2026-12-19
+  - 残 Critical 0 件 / Must fix 3 件。S-01: 冒頭一覧の要約の主語。S-03: 留保の重複。S-04: 概念名の不足。
+  - writer stop_reason: conflicting-findings。冒頭一覧を原文のまま保持する指示と、要約の主語を直す指摘が衝突すると判断して変更しなかった。
+  - 質問: 冒頭一覧の掲載順と出典URLを保ちながら、要約の文言を文体規則に合わせて直してよいですか？
+  - 選択肢: 要約の文言を修正して再開 / 冒頭一覧を固定してS-01を例外扱いにする / このまま非公開にする
 
+- 解決済み（2026-10-09 5%超の加筆を許可）
 - 20261006-tech-watch / run 3 / article_sha: 184e67be2446 / 2026-10-06
   - 残 Critical 0 件
   - 残 Must fix 2 件
@@ -99,7 +104,7 @@
 
 ## Next run
 
-- なし（20261218-tech-watch はレビュー合格で公開処理をした。公開の確認は ops-record の live と zenn-live-watch）
+- 20261219-learning-watch は人判断待ち（Needs human decision を参照）
 
 ## Human read
 
