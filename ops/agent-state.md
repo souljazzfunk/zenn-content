@@ -2,11 +2,11 @@
 
 ## Last run
 
-- 2026-12-19 06:06 JST / 20261219-learning-watch / Run 1 / stop
+- 2026-12-21 06:12 JST / 20261221-tech-watch / Run 4 / pass
 - check: PASS
-- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
-- style: Critical 0 / Must fix 3 / Nice 1
-- writer: changed false / addressed [] / declined [style:S-01] / chars 4331 → 4331 / stop_reason conflicting-findings
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0 (F-01 applied)
+- style: Critical 0 / Must fix 0 / Nice 0
+- writer: 2 calls total / run 4 none
 
 ## Completed
 
@@ -104,7 +104,7 @@
 
 ## Next run
 
-- 20261219-learning-watch は人判断待ち（Needs human decision を参照）
+- なし（20261221-tech-watch はレビュー合格で公開処理をした。公開の確認は ops-record の live と zenn-live-watch）
 
 ## Human read
 

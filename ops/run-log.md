@@ -3037,3 +3037,47 @@
 - writer: changed false / addressed [] / declined [style:S-01] / chars 4331 → 4331 / stop_reason conflicting-findings
 - Result: stop
 - Harness change 候補: なし
+
+## Run 1 (2026-12-21 06:07 JST) 20261221-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 1b792cd88ad9
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [style:S-02]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 5 / Nice 1
+- writer: changed true / addressed [style:S-01,style:S-03,style:S-04,style:S-05] / declined [] / chars 4024 → 4016
+- Result: continue
+- Harness change 候補: なし
+
+## Run 2 (2026-12-21 06:10 JST) 20261221-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 18687613a999
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01, fact:F-02, style:S-01, style:S-02]
+- fact: Critical 1 / Must fix 1 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 3 / Nice 0
+- writer: changed true / addressed [style:S-03] / declined [] / chars 4051 → 4044
+- Result: continue
+- Harness change 候補: なし
+
+## Run 3 (2026-12-21 06:12 JST) 20261221-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 1fa5fcfbf18a
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [style:S-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 1 / Nice 0
+- writer: なし / 既存の replacement を自動適用
+- Result: continue
+- Harness change 候補: なし
+
+## Run 4 (2026-12-21 06:12 JST) 20261221-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 180b17688fae
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0 (F-01 applied)
+- style: Critical 0 / Must fix 0 / Nice 0
+- writer: 2 calls total / run 4 none
+- Result: pass
+- Harness change 候補: なし
