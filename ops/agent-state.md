@@ -2,11 +2,11 @@
 
 ## Last run
 
-- 2026-12-22 06:09 JST / 20261222-learning-watch / Run 3 / pass
-- check: PASS ()
+- 2026-12-23 06:06 JST / 20261223-tech-watch / Run 1 / stop
+- check: PASS
 - fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
-- style: Critical 0 / Must fix 0 / Nice 0
-- writer: changed false / addressed [] / declined [] / chars 4106 → 4106
+- style: Critical 0 / Must fix 2 / Nice 2
+- writer: changed false / addressed [] / declined [style:S-02] / chars 4057 → 4057 / stop_reason needs-unsupported-fact
 
 ## Completed
 
@@ -18,12 +18,18 @@
 
 ## Needs human decision
 
+- 20261223-tech-watch / run 1 / article_sha: 4952b9ed6a1b / 2026-12-23 JST
+  - 残 Critical 0 件、Must fix 2 件。
+  - S-01: A の概念命名がなく、規範と実行境界の共通機構を短く説明する必要があります。
+  - S-02: 出典の重要な一文を原文のまま引用し、直後に出典名を付ける必要があります。
+  - writer stop_reason: needs-unsupported-fact。引用の原文を確認できないとして変更せず停止しました。
+  - 質問: 出典原文を提示して S-01/S-02 を修正する / 引用を省いて Must fix を残す / このまま下書きにする、どれにしますか？
+
 - 20261219-learning-watch / run 1 / article_sha: 4e6e064ce259 / 2026-12-19
   - 残 Critical 0 件 / Must fix 3 件。S-01: 冒頭一覧の要約の主語。S-03: 留保の重複。S-04: 概念名の不足。
   - writer stop_reason: conflicting-findings。冒頭一覧を原文のまま保持する指示と、要約の主語を直す指摘が衝突すると判断して変更しなかった。
   - 質問: 冒頭一覧の掲載順と出典URLを保ちながら、要約の文言を文体規則に合わせて直してよいですか？
   - 選択肢: 要約の文言を修正して再開 / 冒頭一覧を固定してS-01を例外扱いにする / このまま非公開にする
-
 - 解決済み（2026-10-09 5%超の加筆を許可）
 - 20261006-tech-watch / run 3 / article_sha: 184e67be2446 / 2026-10-06
   - 残 Critical 0 件
@@ -104,7 +110,7 @@
 
 ## Next run
 
-- なし（20261222-learning-watch はレビュー合格で公開処理をした。公開の確認は ops-record の live と zenn-live-watch）
+- 20261223-tech-watch は人判断待ち（Needs human decision を参照）
 
 ## Human read
 

@@ -3117,3 +3117,14 @@
 - writer: changed false / addressed [] / declined [] / chars 4106 → 4106
 - Result: pass
 - Harness change 候補: なし
+
+## Run 1 (2026-12-23 06:06 JST) 20261223-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 4952b9ed6a1b
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 2 / Nice 2
+- writer: changed false / addressed [] / declined [style:S-02] / chars 4057 → 4057 / stop_reason needs-unsupported-fact
+- Result: stop
+- Harness change 候補: なし
