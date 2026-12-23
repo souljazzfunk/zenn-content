@@ -3128,3 +3128,27 @@
 - writer: changed false / addressed [] / declined [style:S-02] / chars 4057 → 4057 / stop_reason needs-unsupported-fact
 - Result: stop
 - Harness change 候補: なし
+
+## Run 1 (2026-12-24 06:06 JST) 20261224-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: a9da7836d3b0
+- check: FAIL (FAILURE_LENGTH)
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01, fact:F-02, fact:F-03, fact:F-04, fact:F-05, fact:F-06, style:S-05]
+- fact: Critical 0 / Must fix 6 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 5 / Nice 2
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed true / addressed [style:S-01, style:S-02, style:S-03, style:S-04, FAILURE_LENGTH] / declined [] / chars 3820 → 4039 / stop_reason なし
+- Result: continue
+- Harness change 候補: なし
+
+## Run 2 (2026-12-24 06:08 JST) 20261224-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: a9da7836d3b0
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 1
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed false / addressed [] / declined [] / chars 4039 → 4039 / stop_reason なし
+- Result: pass
+- Harness change 候補: なし
