@@ -3174,3 +3174,39 @@
 - writer: changed true / addressed [style:S-01] / declined [] / chars 4135 → 4135 / stop_reason なし
 - Result: pass
 - Harness change 候補: なし
+
+## Run 1 (2026-12-26 06:08 JST) 20261226-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: 79c311844d48
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01, fact:F-02, fact:F-03]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 4 / Nice 2
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed true / addressed [style:S-01, style:S-02, style:S-03, style:S-04] / declined [] / chars 4064 → 4005
+- Result: continue
+- Harness change 候補: なし
+
+## Run 2 (2026-12-26 06:10 JST) 20261226-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: b2ab59e59743
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 2
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed false / addressed [] / declined [] / chars 4005 → 4013 / auto-fix confirmation
+- Result: continue
+- Harness change 候補: なし
+
+## Run 3 (2026-12-26 06:11 JST) 20261226-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: b2ab59e59743
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 2
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed false / addressed [] / declined [] / chars 4013 → 4013
+- Result: pass
+- Harness change 候補: なし
