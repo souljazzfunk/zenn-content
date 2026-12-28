@@ -3232,3 +3232,51 @@
 - writer: changed false / addressed [] / declined [] / chars 4025 → 4025
 - Result: pass
 - Harness change 候補: なし
+
+## Run 1 (2026-12-29 06:10 JST) 20261229-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: 368c9e804564
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01, fact:F-02, fact:F-03, fact:F-04, fact:F-05, fact:F-06, fact:F-07, fact:F-08, fact:F-09, fact:F-10, fact:F-11, style:S-02]
+- fact: Critical 2 / Must fix 9 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 4 / Nice 1
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed true / addressed [style:S-01, style:S-03, style:S-04] / declined [] / chars 4065 → 4109 / stop_reason なし
+- Result: continue
+- Harness change 候補: なし
+
+## Run 2 (2026-12-29 06:11 JST) 20261229-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: e79b74f4ec5e
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [style:S-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 1 / Nice 1
+- glossary: added [] / fixed [] / skipped 0
+- writer: not called / chars 4109 → 4106
+- Result: continue
+- Harness change 候補: なし
+
+## Run 3 (2026-12-29 06:13 JST) 20261229-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: d5daac2616a1
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [style:S-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 1 / Nice 1
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed true / addressed [style:S-01] / declined [] / chars 4106 → 4106 / stop_reason なし
+- Result: continue
+- Harness change 候補: なし
+
+## Run 4 (2026-12-29 06:15 JST) 20261229-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: d5daac2616a1
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 1
+- glossary: added [] / fixed [] / skipped 0
+- writer: not called / chars 4106 → 4106
+- Result: pass
+- Harness change 候補: なし
