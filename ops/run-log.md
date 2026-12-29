@@ -3280,3 +3280,25 @@
 - writer: not called / chars 4106 → 4106
 - Result: pass
 - Harness change 候補: なし
+
+## Run 1 (2026-12-30 06:06 JST) 20261230-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 6badbc2d95a5
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01, style:S-02]
+- fact: Critical 0 / Must fix 1 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 2 / Nice 1
+- writer: changed true / addressed [style:S-01] / declined [] / chars 4164 → 4142 / stop_reason なし
+- Result: continue
+- Harness change 候補: なし
+
+## Run 2 (2026-12-30 06:07 JST) 20261230-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 6badbc2d95a5
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 1
+- writer: changed false / addressed [] / declined [] / chars 4142 → 4142 / stop_reason なし
+- Result: pass
+- Harness change 候補: なし
