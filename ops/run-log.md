@@ -3302,3 +3302,39 @@
 - writer: changed false / addressed [] / declined [] / chars 4142 → 4142 / stop_reason なし
 - Result: pass
 - Harness change 候補: なし
+
+## Run 1 (2027-01-01 06:05 JST) 20270101-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 65739f2129cc
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01, style:S-02, style:S-03]
+- fact: Critical 0 / Must fix 1 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 3 / Nice 1
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed true / addressed [style:S-01] / declined [] / chars 4030 → 4165 / stop_reason なし
+- Result: continue
+- Harness change 候補: なし
+
+## Run 2 (2027-01-01 06:06 JST) 20270101-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 12e0302a6be2
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01]
+- fact: Critical 0 / Must fix 1 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 1
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed false / addressed [] / declined [] / chars 4165 → 4160 / stop_reason なし
+- Result: continue
+- Harness change 候補: なし
+
+## Run 3 (2027-01-01 06:07 JST) 20270101-tech-watch
+- Trigger: tech-watch（定期ジョブ内）
+- article_sha: 12e0302a6be2
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 1
+- glossary: added [] / fixed [] / skipped 0
+- writer: changed false / addressed [] / declined [] / chars 4160 → 4160 / stop_reason なし
+- Result: pass
+- Harness change 候補: なし
