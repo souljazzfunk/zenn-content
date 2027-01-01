@@ -45,7 +45,14 @@ AI_NOTE = "この記事は、AIが書いたものをAIがレビューしてか�
 # 英語の形容詞・副詞が述語になっている箇所（「interesting です」「robust だ」）。名詞＋です は拾わない
 ENGLISH_ADJ = ["interesting", "robust", "obedient", "legit", "scalable", "cool", "nice", "crazy", "tricky", "elegant", "clever", "smart", "huge", "subtle", "weird", "fragile", "brittle", "naive", "safe", "unsafe", "fast", "slow", "cheap", "expensive", "powerful", "impressive", "boring", "exciting", "surprising", "reasonable", "obvious", "hard", "easy", "simple", "complex"]
 ENGLISH_PREDICATE_RE = re.compile(r"\b(" + "|".join(ENGLISH_ADJ) + r")\s*(です|でした|ですね|ですよ|だ[。、とねな]|な[のん]?\b|に見え|すぎる|かな)")
-SPEAKER_RE = re.compile(r"^\*\*([^*]+)\*\*:\s*(.*)$")
+# 新しい形は「🟦 **L**：」、旧い形は「**L**:」。全角コロンだけの「**起きたこと**：」は話者ではない
+SPEAKER_RE = re.compile(r"^(?:(?P<mark>🟦|🟧)\s*\*\*(?P<new>[^*]+)\*\*[:：]|\*\*(?P<old>[^*]+)\*\*:)\s*(?P<text>.*)$")
+SPEAKER_MARK = {"L": "🟦", "A": "🟧"}
+VISUAL_FROM = "20270102"  # この日付の slug から、3 行まとめ・話者の色・図を必須にする。前の記事は旧い形のまま検査する
+SUMMARY_LABELS = ["**起きたこと**", "**問い**", "**この記事の答え**"]
+A_TURN_MAX = 220
+MERMAID_MIN, MERMAID_MAX = 1, 3
+MERMAID_CHARS_MAX, MERMAID_AMP_MAX = 2000, 10  # Zenn の上限。超えると図が出ない
 LIST_ITEM_RE = re.compile(r"^(?:[-*+]\s+|\d+[.)]\s+)")
 URL_RE = re.compile(r"https?://[^\s)>\]」』]+")
 
@@ -96,7 +103,7 @@ def split_turns(lines):
         if m:
             if cur:
                 turns.append(cur)
-            cur = {"speaker": m.group(1), "text": m.group(2), "lines": [m.group(2)]}
+            cur = {"speaker": m["new"] or m["old"], "mark": m["mark"], "text": m["text"], "lines": [m["text"]]}
         elif cur is not None:
             cur["lines"].append(line)
             cur["text"] += "\n" + line
@@ -145,10 +152,72 @@ def unlabeled_dialogue_paragraphs(lines):
         if SPEAKER_RE.match(first):
             dialogue_started = True
             continue
-        structural = protected or first.startswith(("#", "|", ">")) or bool(LIST_ITEM_RE.match(first))
+        structural = protected or first.startswith(("#", "|", ">", "---", "📎", "@[", "http://", "https://", AI_NOTE)) or bool(LIST_ITEM_RE.match(first))
         if dialogue_started and not structural:
             unlabeled.append("\n".join(block))
     return unlabeled
+
+
+def spoken(turn):
+    """発言の最初の段落（後ろに続く図・表・出典を除いた、話した言葉）を返す。"""
+    return "\n".join(turn["lines"]).split("\n\n", 1)[0]
+
+
+def mermaid_problems(code):
+    """Zenn で図が出なくなる書き方を返す。文法の全体は見ない。"""
+    problems = []
+    if len(code) > MERMAID_CHARS_MAX:
+        problems.append(f"{len(code)} chars > {MERMAID_CHARS_MAX}")
+    if code.count("&") > MERMAID_AMP_MAX:
+        problems.append(f"{code.count('&')} '&' > {MERMAID_AMP_MAX}")
+    lines = [l.strip() for l in code.splitlines() if l.strip() and not l.strip().startswith("%%")]
+    if not lines or not re.match(r"^flowchart\s+(TD|TB|LR|RL|BT)$", lines[0]):
+        problems.append("first line must be 'flowchart TD' or 'flowchart LR'")
+    if any(l.count('"') % 2 for l in lines):
+        problems.append("unbalanced quotes")
+        return problems
+    bare = [re.sub(r'"[^"]*"', "", l) for l in lines]
+    outside = [l for l in bare if re.search(r"[^\x00-\x7F]", l)]
+    if outside:
+        problems.append(f"text outside quotes: {outside[:2]}")
+    for a, b in ("[]", "{}", "()"):
+        if any(l.count(a) != l.count(b) for l in bare):
+            problems.append(f"unbalanced {a}{b}")
+    if any(re.search(r"(^|[\s>&|])end\s*[\[({]|(-->|---|-\.->|==>|\|)\s*end\b", l) for l in bare):
+        problems.append("'end' used as a node id")
+    defined = set(re.findall(r"^classDef\s+(\w+)", "\n".join(lines), flags=re.M))
+    used = {m.group(1) for l in lines for m in [re.match(r"^class\s+\S+\s+(\w+)", l)] if m}
+    used |= set(re.findall(r":::(\w+)", "\n".join(bare)))
+    if used - defined:
+        problems.append(f"class without classDef: {sorted(used - defined)}")
+    return problems
+
+
+def visual_failures(lines, list_idx, turns):
+    """3 行まとめ・話者の色・図の検査。(failures, warnings, stats) を返す。"""
+    failures, warnings = [], []
+    top = "\n".join(lines[:list_idx] if list_idx is not None else lines).strip()
+    m = re.match(r":::message\n(.*?)\n:::(?:\n|$)", top, flags=re.S)
+    missing = [w for w in SUMMARY_LABELS if not m or w not in m.group(1)]
+    if missing:
+        failures.append("FAILURE_SUMMARY_MISSING: the body must open with a :::message block that has " + " ".join(missing))
+    unmarked = [t for t in turns if SPEAKER_MARK.get(t["speaker"]) != t["mark"]]
+    if unmarked:
+        failures.append(f"FAILURE_SPEAKER_COLOR: {len(unmarked)} turn(s) without '🟦 **L**：' / '🟧 **A**：'")
+    body = "\n".join(lines)
+    diagrams = re.findall(r"^```mermaid[^\n]*\n(.*?)^```", body, flags=re.S | re.M)
+    if not MERMAID_MIN <= len(diagrams) <= MERMAID_MAX:
+        failures.append(f"FAILURE_MERMAID_COUNT: {len(diagrams)} diagrams, expected {MERMAID_MIN}-{MERMAID_MAX}")
+    for n, code in enumerate(diagrams, 1):
+        for p in mermaid_problems(code):
+            failures.append(f"FAILURE_MERMAID_SYNTAX: diagram {n}: {p}")
+    h2 = [i for i, l in enumerate(lines) if l.startswith("## ")]
+    if h2 and not re.match(r"\s*:::message", "\n".join(lines[h2[-1] + 1:])):
+        failures.append("FAILURE_ANSWER_MISSING: the last '## ' section must open with the answer in a :::message block")
+    long_a = [count_chars(spoken(t)) for t in turns if t["speaker"] == "A" and count_chars(spoken(t)) > A_TURN_MAX]
+    if long_a:
+        warnings.append(f"WARNING_A_TOO_LONG: {len(long_a)} A turn(s) over {A_TURN_MAX} chars (max {max(long_a)})")
+    return failures, warnings, {"mermaid": len(diagrams), "A_long_turns": len(long_a)}
 
 
 def l_titles(text):
@@ -287,7 +356,7 @@ def main():
         failures.append("FAILURE_FM_TOPICS: topics must have 1-5 entries")
 
     lines = body.splitlines()
-    # 「## 今日の N 件」は冒頭（導入の直後）に置く。一覧節は次の `## ` 見出しまで。本文はその前後
+    # 「## 今日の N 件」は最初の `## ` 見出しにする。一覧節は次の `## ` 見出しまで。本文はその前後
     list_idx = next((i for i, l in enumerate(lines) if re.match(r"^## 今日の\s*\d+\s*件", l)), None)
     if list_idx is None:
         failures.append("FAILURE_LIST_MISSING: '## 今日の N 件' heading not found")
@@ -299,7 +368,7 @@ def main():
         declared_n = int(re.search(r"(\d+)", lines[list_idx]).group(1))
         first_h2 = next((i for i, l in enumerate(lines) if l.startswith("## ")), None)
         if first_h2 != list_idx:
-            failures.append("FAILURE_LIST_POSITION: '## 今日の N 件' must be the first '## ' heading (right after the intro)")
+            failures.append("FAILURE_LIST_POSITION: '## 今日の N 件' must be the first '## ' heading")
     main_text = "\n".join(main_lines)
 
     if AI_HEADER not in main_text:
@@ -325,6 +394,11 @@ def main():
             f"{len(unlabeled)} unlabeled dialogue paragraph(s); "
             "every prose paragraph needs **L**: or **A**:"
         )
+    if args.slug[:8] >= VISUAL_FROM:
+        f, w, s = visual_failures(lines, list_idx, turns)
+        failures += f
+        warnings += w
+        stats.update(s)
     l_turns = [t for t in turns if t["speaker"] == "L"]
     a_turns = [t for t in turns if t["speaker"] == "A"]
     stats["turns_L"], stats["turns_A"] = len(l_turns), len(a_turns)
@@ -332,7 +406,7 @@ def main():
         failures.append("FAILURE_DIALOGUE_MISSING: need both **L**: and **A**: turns")
     else:
         # L と A の発話数の比較は検査しない（2026-09-13 に条件から外した）
-        l_avg = sum(count_chars(t["text"]) for t in l_turns) / len(l_turns)
+        l_avg = sum(count_chars(spoken(t)) for t in l_turns) / len(l_turns)
         stats["L_avg_chars"] = round(l_avg, 1)
         if l_avg > L_AVG_MAX:
             failures.append(f"FAILURE_L_TOO_LONG: L average {l_avg:.0f} chars > {L_AVG_MAX}")

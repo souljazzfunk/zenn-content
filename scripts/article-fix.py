@@ -7,6 +7,7 @@
 やること（順番どおり。0 以外は frontmatter、コードブロック、インラインコード、URL、`>` 引用行、`## 今日の N 件` の一覧節（冒頭。次の `## ` 見出しまで）は触らない）:
 0. frontmatter の emoji がそのシリーズの対応表（topic_emoji.py）に無ければ、タイトルの主題と本文から選び直す。
    MACHINE_PICKED のシリーズ（Learning Watch）は、表にあっても選んだ結果と違えば書き換える
+0b. 20270102 以降の slug では、話者ラベルを `🟦 **L**：` `🟧 **A**：` にそろえる
 1. エスケープされたバッククォート（\\`）を戻す
 2. 引用ブロック末尾の「空の > 行 + > 出典名」をブロック外の「出典: 名前」に移す
 3. writing-rules.md「## 定訳（自動置換）」の `english → 日本語` を単語境界で置換（小文字表記の語だけ。大文字始まりは固有名詞とみなして触らない）
@@ -67,7 +68,7 @@ LIST_SENTINEL = "<!-- `TECH-WATCH-LIST-SENTINEL` -->"  # 一覧節の位置を�
 
 def split_article(text):
     """frontmatter, 本文行, 一覧節（「## 今日の N 件」から次の `## ` 見出しの手前まで）に分ける。
-    一覧節は冒頭（導入の直後）にあるので、本文行の中では LIST_SENTINEL 1 行で場所を示す。"""
+    一覧節は冒頭にあるので、本文行の中では LIST_SENTINEL 1 行で場所を示す。"""
     fm = ""
     body = text
     if text.startswith("---\n"):
@@ -104,6 +105,22 @@ def fix_emoji(fm, body, run):
     if topic_emoji.is_allowed(cur, key) and (key not in topic_emoji.MACHINE_PICKED or topic_emoji.same(cur, new)):
         return fm, None
     return fm[:m.start()] + f'emoji: "{new}"' + fm[m.end():], {"from": cur, "to": new}
+
+
+VISUAL_FROM = "20270102"  # article-check.py の VISUAL_FROM と同じ
+SPEAKER_LABEL_RE = re.compile(r"^(?:[🟦🟧]\s*)?\*\*([LA])\*\*\s*[:：]\s*")
+
+
+def color_speakers(lines):
+    """行頭の話者ラベルを「🟦 **L**：」「🟧 **A**：」にそろえる。コードブロックの中は触らない。"""
+    out, n, in_fence = [], 0, False
+    for l in lines:
+        if l.strip().startswith("```"):
+            in_fence = not in_fence
+        new = l if in_fence else SPEAKER_LABEL_RE.sub(lambda m: {"L": "🟦", "A": "🟧"}[m[1]] + f" **{m[1]}**：", l)
+        n += new != l
+        out.append(new)
+    return out, n
 
 
 def count_chars(lines):
@@ -284,6 +301,9 @@ def main():
         result["warning"] = f"rules file not found ({args.rules}); glossary and banned-word steps skipped"
 
     fm, result["emoji"] = fix_emoji(fm, original[len(fm):], run)
+    result["speakers"] = 0
+    if args.slug[:8] >= VISUAL_FROM:
+        main_lines, result["speakers"] = color_speakers(main_lines)
     main_lines, n1 = unescape_backticks(main_lines)
     main_lines, n2 = move_quote_sources(main_lines)
     main_lines, n3 = transform_prose(main_lines, tighten_japanese_spaces)
