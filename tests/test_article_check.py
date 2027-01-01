@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import importlib.util
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -105,6 +106,40 @@ class MarkdownSignalTest(unittest.TestCase):
             "**A**: HTML 5 Canvasへ3枚を描いた。",
         ]
         self.assertEqual([], ARTICLE_CHECK.numeric_density_candidates(lines))
+
+
+class RepeatedFilmTest(unittest.TestCase):
+    """L の映画が直近の記事と同じなら知らせる（台帳 F246）。"""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+
+    def put(self, slug, line):
+        (self.dir / f"{slug}.md").write_text(f"---\ntitle: x\n---\n{line}\n", encoding="utf-8")
+
+    def repeated(self, line, slug="20261225-tech-watch"):
+        return ARTICLE_CHECK.repeated_films(slug, f"---\ntitle: x\n---\n{line}\n", self.dir)
+
+    def test_a_film_from_a_recent_article_of_another_series_is_reported(self):
+        self.put("20261224-learning-watch", "**L**: 『her』みたいだ。")
+        self.assertEqual({"her": "20261224-learning-watch"}, self.repeated("**L**: 『her』を思い出す。"))
+
+    def test_only_what_l_says_counts(self):
+        self.put("20261224-learning-watch", "**A**: 『her』の話ですね。")
+        self.assertEqual({}, self.repeated("**L**: 『her』を思い出す。"))
+
+    def test_later_articles_other_files_and_the_article_itself_are_ignored(self):
+        for slug in ("20261225-tech-watch", "20261226-learning-watch", "20261201-some-essay"):
+            self.put(slug, "**L**: 『her』みたいだ。")
+        self.assertEqual({}, self.repeated("**L**: 『her』を思い出す。"))
+
+    def test_a_film_older_than_the_lookback_may_return(self):
+        self.put("20261201-tech-watch", "**L**: 『her』みたいだ。")
+        for day in range(2, 2 + ARTICLE_CHECK.FILM_LOOKBACK):
+            self.put(f"202612{day:02d}-tech-watch", "**L**: 映画なし。")
+        self.assertEqual({}, self.repeated("**L**: 『her』を思い出す。"))
 
 
 if __name__ == "__main__":

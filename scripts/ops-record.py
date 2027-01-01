@@ -8,7 +8,7 @@
 
 - run-log.md の末尾に Run ブロックを追記する（時刻は JST の現在時刻）
 - agent-state.md の `## Last run` を書き換える。--decision-file があれば `## Needs human decision` の先頭にその内容を足す。
-  `## Next run` は result=stop なら「<slug> は人判断待ち」、pass なら「なし（<slug> は公開可）」、continue なら「<slug> の次の Run」
+  `## Next run` は result=stop なら「なし（<slug> は見直しても基準に届かず、公開しない）」、pass なら「なし（<slug> は公開可）」、continue なら「<slug> の次の Run」
 - --publish があれば（result=pass のときだけ有効）commit の前に記事 frontmatter の `published: false` を `true` にする。既に true なら何もしない
   当日公開の決まり（~/.openclaw/workspace/scripts/zenn-published.py の先頭）に従う:
   - slug の日付が今日（JST）より前なら公開しない（error を返し、記録も commit もしない）
@@ -176,7 +176,7 @@ def main():
     if args.decision_file:
         dec = Path(args.decision_file).read_text(encoding="utf-8").rstrip("\n").split("\n")
         s = prepend_to_section(s, "Needs human decision", dec)
-    nxt = {"stop": f"- {args.slug} は人判断待ち（Needs human decision を参照）",
+    nxt = {"stop": f"- なし（{args.slug} は見直しても基準に届かず、公開しない）",
            "pass": (f"- なし（{args.slug} はレビュー合格で公開処理をした。公開の確認は ops-record の live と zenn-live-watch）" if args.publish
                     else f"- なし（{args.slug} はレビュー合格。公開しなかった）"),
            "continue": f"- {args.slug} の Run {args.run + 1}（進行中）"}[args.result]

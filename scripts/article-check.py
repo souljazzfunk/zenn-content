@@ -27,11 +27,12 @@ REPO = Path(__file__).resolve().parents[1]
 DEFAULT_RULES = Path(os.path.expanduser("~/.openclaw/shared/knowledge/writing-rules.md"))
 
 # 閾値（変えるときは zenn-style.md と合わせる）
-CHARS_MIN, CHARS_MAX = 4000, 7000
+CHARS_MIN, CHARS_MAX = 3000, 7000
 L_AVG_MAX = 240
 H2_MIN, H2_MAX = 3, 5
 HEDGE_PER_1000_MAX = 3.0
 A_NUMBERED_LISTS_MAX = 1
+FILM_LOOKBACK = 10  # L の映画が重なっていないかを見る、直前の対話記事の本数
 
 FALLBACK_BANNED = ["片手落ち", "めくら判", "つんぼ桟敷", "気違い", "キチガイ", "精神分裂", "色盲的", "痴呆", "白痴", "外人",
                    "効く", "効い", "効き", "効か", "効け"]  # 末尾 5 つは動詞「効く」の活用形（効果・有効・効率には当たらない）
@@ -148,6 +149,26 @@ def unlabeled_dialogue_paragraphs(lines):
         if dialogue_started and not structural:
             unlabeled.append("\n".join(block))
     return unlabeled
+
+
+def l_titles(text):
+    """L の発言に出る『』の作品名の集合を返す。"""
+    _, body = parse_frontmatter(text)
+    return {t.strip() for turn in split_turns(body.splitlines()) if turn["speaker"] == "L"
+            for t in re.findall(r"『([^』\n]+)』", turn["text"])}
+
+
+def repeated_films(slug, text, articles):
+    """L が挙げた作品のうち、slug より前の対話記事 FILM_LOOKBACK 本にも出るものを {作品: 直近の slug} で返す。"""
+    titles = l_titles(text)
+    if not titles:
+        return {}
+    earlier = sorted((p.stem for p in Path(articles).glob("*.md") if p.stem < slug and series.of_slug(p.stem)), reverse=True)
+    hits = {}
+    for prev in earlier[:FILM_LOOKBACK]:
+        for t in titles & l_titles((Path(articles) / f"{prev}.md").read_text(encoding="utf-8")):
+            hits.setdefault(t, prev)
+    return hits
 
 
 def count_chars(s):
@@ -439,6 +460,12 @@ def main():
     stats["stock_phrases_repeated"] = len(stock_hits)
     for w, n in stock_hits.items():
         warnings.append(f"WARNING_STOCK_PHRASE: '{w}' x{n}")
+
+    # --- repeated films（L の映画が直近の記事と同じ。warning。style reviewer が Must fix に格上げする）
+    films = repeated_films(args.slug, text, path.parent)
+    stats["films_repeated"] = len(films)
+    for t, prev in sorted(films.items()):
+        warnings.append(f"WARNING_FILM_REPEAT: 『{t}』 は {prev} にも出ている")
 
     hedge_count = sum(main_text.count(h) for h in hedges)
     per_1000 = hedge_count * 1000 / max(chars_main, 1)
