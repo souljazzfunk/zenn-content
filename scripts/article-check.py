@@ -52,6 +52,7 @@ VISUAL_FROM = "20270102"  # この日付の slug から、3 行まとめ・話�
 SUMMARY_LABELS = ["**起きたこと**", "**問い**", "**この記事の答え**"]
 A_TURN_MAX = 220
 MERMAID_MIN, MERMAID_MAX = 1, 3
+REFERENCES_MAX = 3  # 掲載項目の外から持ち込む参考記事の上限
 MERMAID_CHARS_MAX, MERMAID_AMP_MAX = 2000, 10  # Zenn の上限。超えると図が出ない
 LIST_ITEM_RE = re.compile(r"^(?:[-*+]\s+|\d+[.)]\s+)")
 URL_RE = re.compile(r"https?://[^\s)>\]」』]+")
@@ -225,6 +226,31 @@ def l_titles(text):
     _, body = parse_frontmatter(text)
     return {t.strip() for turn in split_turns(body.splitlines()) if turn["speaker"] == "L"
             for t in re.findall(r"『([^』\n]+)』", turn["text"])}
+
+
+def reference_urls(lines, list_urls):
+    """本文の参考記事の URL（`📎` の行の次の、URL だけの行。一覧にあるものを除く）を返す。"""
+    found, prev = [], ""
+    for line in (l.strip() for l in lines):
+        if not line:
+            continue
+        m = re.match(r"^(?:@\[card\]\()?(https?://[^\s)]+)\)?$", line)
+        if m and prev.startswith("📎") and m[1] not in list_urls and m[1] not in found:
+            found.append(m[1])
+        prev = line
+    return found
+
+
+def repeated_references(slug, urls, articles):
+    """参考記事のうち、slug より前の対話記事 FILM_LOOKBACK 本にも出るものを {URL: 直近の slug} で返す。"""
+    earlier = sorted((p.stem for p in Path(articles).glob("*.md") if p.stem < slug and series.of_slug(p.stem)), reverse=True)
+    hits = {}
+    for prev in earlier[:FILM_LOOKBACK]:
+        seen = set(URL_RE.findall((Path(articles) / f"{prev}.md").read_text(encoding="utf-8")))
+        for u in urls:
+            if u in seen:
+                hits.setdefault(u, prev)
+    return hits
 
 
 def repeated_films(slug, text, articles):
@@ -578,9 +604,19 @@ def main():
     else:
         warnings.append("WARNING_SEEN_MISSING: seen file not found; skipped list/seen comparison")
     main_urls = URL_RE.findall(main_text)
-    stray = sorted({u for u in main_urls if u not in list_urls})
+    refs = []
+    if args.slug[:8] >= VISUAL_FROM:
+        refs = reference_urls(main_lines, list_urls)
+        stats["references"] = len(refs)
+        if not refs:
+            warnings.append("WARNING_REFERENCE_MISSING: 掲載項目の外から持ち込んだ参考記事（📎 の行と URL）が無い")
+        elif len(refs) > REFERENCES_MAX:
+            failures.append(f"FAILURE_REFERENCE_COUNT: {len(refs)} reference URL(s), max {REFERENCES_MAX}")
+        for u, prev in repeated_references(args.slug, refs, path.parent).items():
+            warnings.append(f"WARNING_REFERENCE_REPEAT: {u} は {prev} にも出ている")
+    stray = sorted({u for u in main_urls if u not in list_urls and u not in refs})
     if stray:
-        failures.append(f"FAILURE_STRAY_URL: {len(stray)} URL(s) in main text not in the list section: {stray[:3]}")
+        failures.append(f"FAILURE_STRAY_URL: {len(stray)} URL(s) in main text that are neither in the list section nor a 📎 reference: {stray[:3]}")
 
     ok = not failures
     result = {"pass": ok, "skipped": False, "slug": args.slug, "failures": failures, "warnings": warnings, "stats": stats}
