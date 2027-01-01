@@ -26,11 +26,6 @@ published: false
 
 https://www.anthropic.com/news/piloting-a-speed-limit
 
-**あわせて読んだ資料**（人類が前に止まった例）
-
-- 🧬 [Asilomar Conference on Recombinant DNA](https://en.wikipedia.org/wiki/Asilomar_Conference_on_Recombinant_DNA)（Wikipedia）
-- 🌍 [Montreal Protocol](https://en.wikipedia.org/wiki/Montreal_Protocol)（Wikipedia）
-
 ---
 
 話すのは2人です。🟦 **L** は、暮らす人の側から考えます。🟧 **A** は、技術の仕組みから考えます。
@@ -131,7 +126,17 @@ Anthropic自身が、弱点を書いています。
 
 🟦 **L**：じゃあ無理だ。人類が競争を自分で止めた例なんて、ないでしょ。
 
-🟧 **A**：それが、あるんです。
+📎 **前例1：遺伝子組み換え**（Wikipedia）
+@[card](https://en.wikipedia.org/wiki/Asilomar_Conference_on_Recombinant_DNA)
+
+🟧 **A**：それが、あるんです。🧬 遺伝子組み換えでは、科学者が自分たちで実験を止めて、安全の指針を作りました。
+
+🟦 **L**：それは科学者どうしの話でしょ。国や会社のお金がからんだら、無理じゃない？
+
+📎 **前例2：オゾン層**（Wikipedia）
+@[card](https://en.wikipedia.org/wiki/Montreal_Protocol)
+
+🟧 **A**：それも、あります。🌍 オゾン層を守るために、世界中の国が同じ条約に入りました。並べてみます。
 
 | 🧬 遺伝子組み換え | 🌍 オゾン層 |
 | --- | --- |
@@ -201,7 +206,7 @@ flowchart TD
 :::details 📝 この記事の作り方
 **事実と意見の分け方**
 
-14日間の試行の内容と数字、2つの前例は、冒頭の出典に基づきます。「どうすべきか」の答え、たとえ話、前例とAIの比較は、この記事の意見です。
+14日間の試行の内容と数字、2つの前例は、記事の中で示した出典に基づきます。「どうすべきか」の答え、たとえ話、前例とAIの比較は、この記事の意見です。
 
 **🤖 AIが書きました**
 
