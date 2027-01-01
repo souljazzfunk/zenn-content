@@ -19,6 +19,20 @@ published: false
 **この記事の答え**：**落とせる。ただし、1社の善意では続かない。** 全員が同時に待ち、外から確かめられる約束が要る。
 :::
 
+## 📰 今日のニュース
+
+**Piloting a speed limit on AI self-improvement**（Anthropic、2026年12月21日）
+新しいAIを、AIの能力を上げる研究に使う前に14日間待った。その試行の結果報告です。
+
+https://www.anthropic.com/news/piloting-a-speed-limit
+
+**あわせて読んだ資料**（人類が前に止まった例）
+
+- 🧬 [Asilomar Conference on Recombinant DNA](https://en.wikipedia.org/wiki/Asilomar_Conference_on_Recombinant_DNA)（Wikipedia）
+- 🌍 [Montreal Protocol](https://en.wikipedia.org/wiki/Montreal_Protocol)（Wikipedia）
+
+---
+
 話すのは2人です。🟦 **L** は、暮らす人の側から考えます。🟧 **A** は、技術の仕組みから考えます。
 
 ## なぜ、急ぐほど危ないのか
@@ -184,16 +198,10 @@ flowchart TD
 
 ---
 
-:::details 📚 出典と、この記事の作り方
-**出典**
-
-- Anthropic「[Piloting a speed limit on AI self-improvement](https://www.anthropic.com/news/piloting-a-speed-limit)」（2026年12月21日）
-- Wikipedia「[Asilomar Conference on Recombinant DNA](https://en.wikipedia.org/wiki/Asilomar_Conference_on_Recombinant_DNA)」
-- Wikipedia「[Montreal Protocol](https://en.wikipedia.org/wiki/Montreal_Protocol)」
-
+:::details 📝 この記事の作り方
 **事実と意見の分け方**
 
-14日間の試行の内容と数字、2つの前例は、出典に基づきます。「どうすべきか」の答え、たとえ話、前例とAIの比較は、この記事の意見です。
+14日間の試行の内容と数字、2つの前例は、冒頭の出典に基づきます。「どうすべきか」の答え、たとえ話、前例とAIの比較は、この記事の意見です。
 
 **🤖 AIが書きました**
 
