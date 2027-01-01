@@ -3338,3 +3338,69 @@
 - writer: changed false / addressed [] / declined [] / chars 4160 → 4160 / stop_reason なし
 - Result: pass
 - Harness change 候補: なし
+
+## Run 1 (2027-01-02 06:08 JST) 20270102-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: f5e4a1265350
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01, fact:F-07, fact:F-08, fact:F-10]
+- fact: Critical 0 / Must fix 6 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 5 / Nice 1
+- writer: changed true / addressed [fact:F-02, fact:F-03, fact:F-04, fact:F-05, fact:F-06, fact:F-09, style:S-01, style:S-02, style:S-03, style:S-04, style:S-05] / declined [] / chars 3091 → 3014
+- Result: continue
+- Harness change 候補: なし
+
+## Run 2 (2027-01-02 06:10 JST) 20270102-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: 77cc1cd3b193
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied [fact:F-01]
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 1 / Nice 0
+- writer: changed true / addressed [style:S-01] / declined [] / chars 3022 → 3022
+- Result: continue
+- Harness change 候補: なし
+
+## Run 3 (2027-01-02 06:12 JST) 20270102-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: 330c140927e3
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 1 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 0
+- writer: changed true / addressed [fact:F-01] / declined [] / chars 3022 → 3022
+- Result: continue
+- Harness change 候補: 根拠区分の解説と記事種別の研究が衝突した。区分の意味を明示
+
+## Run 4 (2027-01-02 06:14 JST) 20270102-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: 8ea2ad5c6d53
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 1 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 1 / Nice 0
+- writer: changed true / addressed [fact:F-01] / declined [style:S-01] / chars 3022 → 3022 / repair 1
+- Result: continue
+- Harness change 候補: 研究の回答評価は4区分の根拠ラベルに適合しない
+
+## Run 5 (2027-01-02 06:16 JST) 20270102-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: f55c115bf420
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 1 / Nice 0
+- writer: changed true / addressed [style:S-01] / declined [] / chars 3022 → 3022 / repair 2
+- Result: continue
+- Harness change 候補: 根拠の4分類と一次研究の区別を明記
+
+## Run 6 (2027-01-02 06:17 JST) 20270102-learning-watch
+- Trigger: learning-watch（定期ジョブ内）
+- article_sha: f55c115bf420
+- check: PASS
+- autofix: glossary 0 / banned 0 / markdown 0 / applied []
+- fact: Critical 0 / Must fix 0 / Nice 0 / unreachable 0
+- style: Critical 0 / Must fix 0 / Nice 0
+- writer: changed false / addressed [] / declined [] / chars 3022 → 3022 / repair 2
+- Result: pass
+- Harness change 候補: 根拠区分の便宜的な解説と論文種別の研究を区別した
