@@ -12,7 +12,7 @@
 | `articles/<slug>.md` | 初稿: 定期ジョブ（main）。修正: `zenn-writer` のみ | 全員 |
 | `ops/agent-state.md`, `ops/run-log.md` | main（Andy）のみ | 全員 |
 | `scripts/`, `tests/`, この `AGENTS.md` | life-automation（`openclaw/fleet/zenn-content/`）が正本。Deploy が写しを置いて commit する。誰も VPS 上で直接直さない（読み取り専用。直すと次の Deploy が DRIFT で止まる） | 全員 |
-| `ops/proposals/<YYYY-MM-DD>-<要約>.md` | main（Andy）。承認された harness の変更案を置く | 人・Claude Code（life-automation に取り込む） |
+| `ops/proposals/<YYYY-MM-DD>-<要約>.md` | main（Andy）。承認された harness の変更案を置く | 人・Claude Code（life-automation に取り込み、`openclaw/fleet/shared/knowledge/harness-proposals.md` に 1 行足す） |
 
 ## Evidence policy
 

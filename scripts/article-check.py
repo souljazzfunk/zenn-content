@@ -113,6 +113,23 @@ def split_turns(lines):
     return turns
 
 
+# 発言の後ろに置く構造ブロック（表・コード・箇条書き・引用・見出し・出典・URL・directive）の行頭
+BLOCK_RE = re.compile(r"\s*(\||```|[-*+] |\d+\. |>|#|📎|https?://|:::)")
+
+
+def repeated_speaker_turns(lines):
+    """間に構造ブロックを挟まずに、前と同じ話者が続けた発言の位置（1 始まり）を返す。"""
+    kept, in_fence = [], False
+    for line in lines:
+        fence = line.strip().startswith("```")
+        # コード例の中の話者ラベルは発言に数えない
+        kept.append("```" if fence or in_fence else line)
+        in_fence ^= fence
+    turns = split_turns(kept)
+    return [n for n, (a, b) in enumerate(zip(turns, turns[1:]), 2)
+            if a["speaker"] == b["speaker"] and not any(BLOCK_RE.match(l) for l in a["lines"][1:])]
+
+
 def unlabeled_dialogue_paragraphs(lines):
     """対話開始後にある、話者ラベルのない本文段落を返す。
 
@@ -428,6 +445,10 @@ def main():
     l_turns = [t for t in turns if t["speaker"] == "L"]
     a_turns = [t for t in turns if t["speaker"] == "A"]
     stats["turns_L"], stats["turns_A"] = len(l_turns), len(a_turns)
+    repeats = repeated_speaker_turns(main_lines)
+    stats["speaker_repeats"] = len(repeats)
+    if repeats:
+        warnings.append(f"WARNING_SPEAKER_REPEAT: same speaker again with nothing in between, at turn(s) {repeats}")
     if not l_turns or not a_turns:
         failures.append("FAILURE_DIALOGUE_MISSING: need both **L**: and **A**: turns")
     else:

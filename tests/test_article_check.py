@@ -56,6 +56,20 @@ class SpeakerLabelTest(unittest.TestCase):
             [], ARTICLE_CHECK.unlabeled_dialogue_paragraphs(main_lines(text))
         )
 
+    def test_the_same_speaker_twice_in_a_row_is_reported(self):
+        lines = ["🟦 **L**：問い。", "", "🟧 **A**：答え。", "", "🟧 **A**：続き。", "", "🟦 **L**：次。"]
+        self.assertEqual([3], ARTICLE_CHECK.repeated_speaker_turns(lines))
+
+    def test_a_block_between_two_turns_of_one_speaker_is_allowed(self):
+        for block in (["| a | b |", "|---|---|"], ["```mermaid", "flowchart LR", "```"], ["> 引用"],
+                      ["📎 **記事**（発表元）", "", "https://example.com/a"], ["- 項目"], ["## 見出し"]):
+            lines = ["🟧 **A**：答え。", "", *block, "", "🟧 **A**：続き。", "", "🟦 **L**：次。"]
+            self.assertEqual([], ARTICLE_CHECK.repeated_speaker_turns(lines), block)
+
+    def test_labels_inside_a_code_example_are_not_turns(self):
+        lines = ["🟦 **L**：問い。", "```text", "**L**: 例。", "**L**: 例。", "```", "🟧 **A**：答え。"]
+        self.assertEqual([], ARTICLE_CHECK.repeated_speaker_turns(lines))
+
     def test_each_prose_paragraph_requires_its_own_label(self):
         lines = [
             "**L**: 問い。", "", "## テーマ", "", "**A**: 一段目。", "",
